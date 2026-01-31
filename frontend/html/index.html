@@ -9,7 +9,7 @@
 <body>
   <div class="container">
     <h1>User Registration</h1>
-    <form id="registerForm" action="http://localhost:3000/api/register" method="POST">
+    <form id="registerForm" action="/api/register" method="POST">
       <div class="form-group">
         <label for="name">Full Name:</label>
         <input type="text" id="name" name="name" required>
@@ -37,7 +37,7 @@
     async function loadUsers() {
       userList.innerHTML = '';
       try {
-        const res = await fetch('http://localhost:3000/api/users');
+        const res = await fetch('/api/users');
         const users = await res.json();
         users.forEach(user => {
           const li = document.createElement('li');
@@ -54,7 +54,7 @@
       e.preventDefault();
       const formData = new FormData(form);
       try {
-        const response = await fetch('http://localhost:3000/api/register', {
+        const response = await fetch('/api/register', {
           method: 'POST',
           body: formData
         });
